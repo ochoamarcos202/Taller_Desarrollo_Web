@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Nuevo Usuario | Mi Empresa</title>
+    <meta name="description" content="Regístrate en nuestra plataforma para acceder a contenido exclusivo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Región principal de la página -->
+    <main class="main-wrapper" id="main-content">
+
+        <!-- Tarjeta del formulario como artículo independiente -->
+        <article class="card" aria-labelledby="form-title">
+
+            <!-- Indicador visual de progreso (no interactivo, solo decorativo/informativo) -->
+            <nav class="step-dots" aria-label="Progreso del formulario">
+                <ol>
+                    <li class="dot active" id="d1" aria-label="Paso 1 de 3: datos personales"></li>
+                    <li class="dot" id="d2" aria-label="Paso 2 de 3: contacto"></li>
+                    <li class="dot" id="d3" aria-label="Paso 3 de 3: seguridad"></li>
+                </ol>
+            </nav>
+
+            <!-- Encabezado del formulario -->
+            <header class="header">
+                <p class="eyebrow">Nuevo usuario</p>
+                <h1 class="title" id="form-title">Crea tu cuenta</h1>
+                <p class="subtitle">Únete a nuestra plataforma en segundos.</p>
+            </header>
+
+            <!-- Sección principal del formulario -->
+            <section class="form-body" id="formBody" aria-label="Formulario de registro">
+
+                <form id="registroForm" novalidate>
+
+                    <fieldset class="fields" id="fieldsWrap">
+                        <legend class="sr-only">Información de la cuenta</legend>
+
+                        <!-- Campo: Nombre -->
+                        <div class="fg" id="fg-nombre">
+                            <label for="nombre">Nombre completo</label>
+                            <div class="inp-wrap">
+                                <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García"
+                                    autocomplete="name" aria-describedby="em-nombre" aria-required="true" required />
+                                <span class="status-icon" id="si-nombre" aria-hidden="true"></span>
+                            </div>
+                            <p class="err-msg" id="em-nombre" role="alert" aria-live="polite">
+                                Mínimo 3 caracteres y sin números.
+                            </p>
+                        </div>
+
+                        <!-- Campo: Correo -->
+                        <div class="fg" id="fg-correo">
+                            <label for="correo">Correo electrónico</label>
+                            <div class="inp-wrap">
+                                <input type="email" id="correo" name="correo" placeholder="tu@correo.com"
+                                    autocomplete="email" aria-describedby="em-correo" aria-required="true" required />
+                                <span class="status-icon" id="si-correo" aria-hidden="true"></span>
+                            </div>
+                            <p class="err-msg" id="em-correo" role="alert" aria-live="polite">
+                                Ingresa un correo válido.
+                            </p>
+                        </div>
+
+                        <!-- Campo: Teléfono -->
+                        <div class="fg" id="fg-telefono">
+                            <label for="telefono">Teléfono</label>
+                            <div class="inp-wrap">
+                                <input type="tel" id="telefono" name="telefono" placeholder="0987654321"
+                                    autocomplete="tel" aria-describedby="em-telefono" aria-required="true" required />
+                                <span class="status-icon" id="si-telefono" aria-hidden="true"></span>
+                            </div>
+                            <p class="err-msg" id="em-telefono" role="alert" aria-live="polite">
+                                Solo números, mínimo 10 dígitos.
+                            </p>
+                        </div>
+
+                        <!-- Campo: Contraseña -->
+                        <div class="fg" id="fg-password">
+                            <label for="password">Contraseña</label>
+                            <div class="inp-wrap">
+                                <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres"
+                                    autocomplete="new-password" aria-describedby="em-password strengthLabel"
+                                    aria-required="true" required style="padding-right:70px" />
+                                <span class="status-icon" id="si-password" aria-hidden="true" style="right:36px"></span>
+                                <button class="pw-toggle" id="pwToggle" type="button" aria-label="Mostrar contraseña"
+                                    aria-pressed="false">&#128065;</button>
+                            </div>
+
+                            <!-- Medidor de fortaleza -->
+                            <div class="strength-bar" id="strengthBar" role="progressbar" aria-valuemin="0"
+                                aria-valuemax="4" aria-valuenow="0" aria-label="Fortaleza de la contraseña">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <p class="strength-label" id="strengthLabel" aria-live="polite"></p>
+
+                            <p class="err-msg" id="em-password" role="alert" aria-live="polite">
+                                Mínimo 6 caracteres.
+                            </p>
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Barra de progreso de campos completados -->
+                    <div class="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                        aria-valuenow="0" aria-label="Campos completados" id="progressWrap">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+
+                    <!-- Botón de envío -->
+                    <button class="btn" id="submitBtn" type="submit">
+                        Crear cuenta
+                    </button>
+
+                </form>
+
+                <!-- Enlace secundario -->
+                <footer class="footer-link">
+                    <p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
+                </footer>
+
+            </section>
+
+            <!-- Estado de éxito (oculto hasta completar el registro) -->
+            <section class="success-state" id="successState" aria-live="assertive" aria-atomic="true"
+                aria-hidden="true">
+                <div class="success-circle" aria-hidden="true">&#10003;</div>
+                <h2 class="success-title">¡Bienvenido!</h2>
+                <p class="success-sub">
+                    Tu cuenta fue creada exitosamente.<br>
+                    Revisa tu correo para continuar.
+                </p>
+            </section>
+
+        </article>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
